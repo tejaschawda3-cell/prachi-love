@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Bubupie ❤️</title>
+
+<style>
+
+/* BACKGROUND */
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:white;
+text-align:center;
+
+background:
+linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+url("bg.jpg");
+
+background-size:cover;
+background-position:center;
+}
+
+/* PAGES */
+.page{
+display:none;
+height:100vh;
+padding-top:60px;
+}
+
+.active{
+display:block;
+}
+
+/* BUTTONS */
+button,input{
+padding:12px 22px;
+font-size:17px;
+border:none;
+border-radius:25px;
+margin:8px;
+}
+
+button{
+background:white;
+color:#ff4081;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* IMAGES */
+img{
+width:260px;
+border-radius:20px;
+margin:20px;
+box-shadow:0 0 25px pink;
+}
+
+.options button{
+display:block;
+width:220px;
+margin:7px auto;
+}
+
+/* LETTER BOX */
+.letter{
+width:75%;
+margin:auto;
+background:rgba(255,255,255,0.2);
+padding:25px;
+border-radius:20px;
+font-size:19px;
+line-height:1.6;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:24px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* CONFETTI */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+
+<!-- PASSWORD PAGE -->
+<div id="page0" class="page active">
+
+<h1>Only For My Bubupie ❤️🔐</h1>
+<p>Enter the date when we first started talking after i vanished</p>
+
+<input id="pass" placeholder="DD/MM/YYYY">
+
+<br>
+<button onclick="checkPass()">Unlock 💖</button>
+
+<p id="pmsg"></p>
+
+</div>
+
+
+<!-- WELCOME -->
+<div id="page1" class="page">
+
+<h1>Hey Sweeetupieee ❤️</h1>
+<h2>Welcome To An Special Page 💕</h2>
+
+<p>Ready Bubupie? 😘</p>
+
+<button onclick="start()">Shal We Start 💖</button>
+
+</div>
+
+
+<!-- PHOTO 1 -->
+<div id="page2" class="page">
+
+<h2>Where Was This Taken? 📸</h2>
+<img src="pic1.jpg">
+
+<div class="options">
+
+<button onclick="wrong()">College </button>
+<button onclick="next(3)">The Home Made Cafe</button> <!-- CORRECT -->
+<button onclick="wrong()">Infiniti Mall</button>
+<button onclick="wrong()">Home Made</button>
+
+</div>
+
+<p id="msg"></p>
+
+</div>
+
+
+<!-- PHOTO 2 -->
+<div id="page3" class="page">
+
+<h2>Remember This Which Metro Station Was This? 😍</h2>
+<img src="pic2.jpg">
+
+<div class="options">
+
+<button onclick="wrong()">Andheri</button>
+<button onclick="next(4)">Malad west </button> <!-- CORRECT -->
+<button onclick="wrong()">Motilal Oswal 🎬</button>
+<button onclick="wrong()">Mitchowki</button>
+
+</div>
+
+<p id="msg"></p>
+
+</div>
+
+
+<!-- PHOTO 3 -->
+<div id="page4" class="page">
+
+<h2>Last One Bubupie Day Was This Image Taken On 😘?</h2>
+<img src="pic3.jpg">
+
+<div class="options">
+
+<button onclick="wrong()">Filmy day</button>
+<button onclick="next(5)">Traditional Day</button> <!-- CORRECT -->
+<button onclick="wrong()">You Dont Know</button>
+<button onclick="wrong()">Saturday</button>
+
+</div>
+
+<p id="msg"></p>
+
+</div>
+
+
+<!-- LETTER -->
+<div id="page5" class="page">
+
+<h1>My Letter For You 💌</h1>
+
+<div class="letter">
+
+My Bubupie ❤️,<br><br>
+
+When I met you my life changed and many moments 
+Happend between us and through all of that we went,
+We held our hands and walked through every ups and downs 
+I know i have hurted you alot but,  
+I never thought life would bring me back to you 🥹<br><br>
+
+And on 01/05/2024,  
+everything changed 💫<br><br>
+
+Since 16/05/2024,  
+you yes YOU BUBU became my happiness, my peace, my home 😘❤️<br><br>
+
+Every smile of yours is my strength 💕  
+Every tear of yours is my weakness 🫶<br><br>
+
+I promise to love you, respect you,  
+and annoy you forever ❤️<br><br>
+
+With all my heart… 💝
+
+</div>
+
+<h2>Will You Be My Valentine For This Year And Forever Sweetheart? 🌹😍</h2>
+
+<button onclick="yes()">Yes, Forever ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">No 🙈</button>
+
+</div>
+<!-- FINAL PAGE -->
+<div id="page6" class="page">
+
+<h1 style="margin-top:150px;">I Love You So Much My Bubupiee Babu 😭❤️</h1>
+
+<h2>Happy Chocolate Day Babu 💕</h2>
+
+<h3>Forever Yours 😘</h3>
+
+<p>You just made me the happiest person alive 🫶💖
+    And Babu Something Is Coming For That Special Day
+</p>
+
+</div>
+
+
+
+<script>
+
+/* PASSWORD */
+const PASSWORD="01/05/2024";
+
+/* CHECK PASSWORD */
+function checkPass(){
+
+let p=document.getElementById("pass").value;
+
+if(p===PASSWORD){
+show(1);
+}else{
+document.getElementById("pmsg").innerHTML="Wrong 😘 Try Again ❤️";
+}
+
+}
+
+/* START */
+function start(){
+
+document.getElementById("music").play();
+show(2);
+
+}
+
+/* NEXT */
+function next(n){
+
+celebrate();
+spawnHearts();
+
+document.getElementById("msg").innerHTML="Correct 😍 I Love You 💖";
+
+setTimeout(()=>show(n),1200);
+
+}
+
+/* WRONG */
+function wrong(){
+
+document.getElementById("msg").innerHTML="Oops 😘 Try Again Bubupie ❤️";
+
+}
+
+/* YES */
+function yes(){
+
+celebrate();
+spawnHearts();
+
+show(6); // Show final page, keep music playing
+
+}
+
+
+/* NO BUTTON RUN */
+function moveNo(){
+
+let x=Math.random()*(window.innerWidth-120);
+let y=Math.random()*(window.innerHeight-60);
+
+let btn=document.getElementById("noBtn");
+
+btn.style.position="absolute";
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+
+}
+
+/* SHOW PAGE */
+function show(n){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById("page"+n).classList.add("active");
+
+}
+
+
+/* HEARTS */
+function spawnHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*15+20+"px";
+heart.style.animationDuration=(Math.random()*3+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},400);
+
+}
+
+
+/* CONFETTI */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function celebrate(){
+
+pieces=[];
+
+for(let i=0;i<180;i++){
+
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+2,
+d:Math.random()*20,
+c:`hsl(${Math.random()*360},100%,50%)`
+});
+
+}
+
+animate();
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+ctx.fillStyle=p.c;
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.y+=Math.cos(p.d)+3;
+p.x+=Math.sin(p.d);
+
+if(p.y>canvas.height)p.y=0;
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+</script>
+
+</body>
+</html>
